@@ -1,417 +1,190 @@
-# [𝗥𝗜𝗽𝗮𝗿𝘁](https://github.com/labrgrupo/RIpart)
+# [𝗟𝗮𝗯𝗥𝗜 𝗦𝗵𝗶𝗻𝘆 𝗖𝗼𝗻𝗻𝗲𝗰𝘁](https://img.shields.io/badge/LabRI%20Shiny%20Connect-%230070C0?style=for-the-badge&logoColor=white)
 
-[Installation](#2-requirements-and-installation) · [Statistical methods](#7-statistical-methods) · [Saved outputs](#12-saved-outputs)
+[Development history](#development-history) · [Changelog](CHANGELOG.md)
 
-![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)
-![Last commit](https://img.shields.io/github/last-commit/labrgrupo/RIpart/main.svg)
-![Version](https://img.shields.io/badge/version-4.2.10-0070C0.svg)
+![](https://img.shields.io/github/license/labrgrupo/LabRI_shiny_connect.svg)
+![](https://img.shields.io/github/last-commit/labrgrupo/LabRI_shiny_connect/main.svg)
 
-<img src="RIpart_logo.png" width="220" align="right" alt="RIpart logo"/>
+<img src="www/Logo.svg" width="350px" height="250px" align="right"/>
 
-**RIpart — Reference Interval Partitioning** is an R Shiny application for proposing **age and sex partitions for laboratory reference intervals**. It combines four complementary statistical approaches with repeated subsampling, standardized differences and minimum sample size criteria to identify groups for subsequent reference interval estimation and validation.
+**LabRI Shiny Connect** is the cloud-ready implementation of the LabRI Shiny Application for the estimation and verification of reference intervals in clinical laboratories. It preserves the full analytical structure of the **LabRI method** while adapting the application to a **session-based, cloud-compatible mode**: no figures, spreadsheets, intermediate files, `.RData`, `.Rhistory`, or HTML reports are written to persistent folders on the server. The application is designed for **Posit Connect**, **Posit Cloud**, and institutional Shiny servers, and a public demonstration instance is currently hosted on Posit Connect Cloud.
 
-The analytical framework integrates **regression trees**, **robust profile segmentation through dynamic programming**, **changes in mean and variance**, and **changes in distribution tails**. Candidate divisions are assessed through agreement between methods, selection frequency across subsamples and the magnitude of the difference between neighbouring groups.
+**Repository contents:**
 
-RIpart supports **analyte-specific analyses** through user-selected result, age and optional binary group columns. When separation by sex or another group is retained, age is reassessed within each group to identify group-specific cut points.
+- **`app.R`** — Launches the Shiny interface and orchestrates execution of the LabRI method in a cloud-compatible environment.
+- **`LabRI_script_connect.Rmd`** — Analytical script that implements the LabRI method and renders the HTML report during the Shiny session.
+- **`www/`** — Static files used by the interface (logo, screenshots).
 
-Results include a **final partition table**, an **`rpart.plot` decision tree**, scatterplots with empirical **P50, P10 and P90 profiles**, and detailed tables documenting the evidence behind each proposed division. A standalone **HTML report**, **CSV tables** and **PNG figures at 600 DPI** are saved automatically.
+Deployment-specific files such as `manifest.json` or `renv.lock` may also be included depending on the target platform.
 
-The interface and report are available in **English and Portuguese**, while text inside figures remains in **English**.
+---
 
-**Developed by Alan Carvalho Dias · Powered by LabR Group**
+## 🌐 𝗟𝗶𝘃𝗲 𝗱𝗲𝗺𝗼𝗻𝘀𝘁𝗿𝗮𝘁𝗶𝗼𝗻 𝗼𝗻 𝗣𝗼𝘀𝗶𝘁 𝗖𝗼𝗻𝗻𝗲𝗰𝘁 𝗖𝗹𝗼𝘂𝗱
 
-<br clear="right"/>
+A public deployment is available on **Posit Connect Cloud** as a demonstration instance, allowing the LabRI method to be evaluated directly in the browser without installing R or RStudio.
 
-**Repository contents**
+<div align="center">
 
-- **`README.md`** — installation instructions, analytical methods, configuration parameters and interpretation of results.
-- **`RIpart_logo.png`** — RIpart logo with a transparent background.
+### 👇 **Click here to access the LabRI Shiny Connect live demo** 👇
 
-The application is distributed as **`app.R`**. Place this script in the application folder to run RIpart.
+<a href="https://labrgroup-labri.share.connect.posit.cloud/" target="_blank" rel="noopener noreferrer">
+  <img src="https://img.shields.io/badge/%20-Launch%20LabRI%20Demo-%23009C3B?style=flat-square&logo=googlechrome&logoColor=%23009C3B&labelColor=%23FFDF00" alt="Launch the LabRI live demo on Posit Connect Cloud" style="height: 50px;">
+</a>
 
-## 1. Main features
+</div>
 
-- Four complementary methods for detecting distributional changes.
-- Repeated subsampling to assess support for candidate age cuts and group separation.
-- Separate age analyses within groups when separation is retained.
-- A final partition table combining age and group boundaries.
-- A decision tree rendered with `rpart.plot` from the retained partition.
-- Scatterplots with empirical P50, P10 and P90 profiles.
-- Tables showing candidate cuts, method support, standardized differences and analysis settings.
-- A standalone HTML report with embedded figures.
-- Automatic export of CSV tables and PNG figures at 600 DPI.
-- English and Portuguese interface and report text.
-- English text inside all figures.
-- A responsive header with an embedded transparent logo.
-- A configured upper limit of 30 final age-by-group cells.
+The instance runs on the **Posit Connect Cloud Free plan** (4 GB memory, 1 CPU, 20 monthly active hours, max. 5 hosted apps). Under these constraints the demo may exhibit **instability or memory-related failures** with large datasets or reports containing many figures. It is intended **strictly as a showcase**, not as a production system, and should not be used to process sensitive laboratory data.
 
-## 2. Requirements and installation
+### Deploying your own instance
 
-Install R 4.1 or later and versions of the required packages compatible with your R installation. RStudio can be used to run the application.
+For institutional or production use, users are encouraged to **fork the official repository** — i.e., create a personal GitHub copy that can be freely modified, redeployed, and synchronized with the original:
 
-```r
-install.packages(c(
-  "shiny",
-  "shinythemes",
-  "kableExtra",
-  "readxl",
-  "rpart",
-  "rpart.plot",
-  "base64enc"
-))
-```
+🔗 **Official repository:** [https://github.com/labrgrupo/LabRI_shiny_connect](https://github.com/labrgrupo/LabRI_shiny_connect)
 
-The startup code checks these packages and attempts to install any that are missing. Package installation requires internet access and permission to write to an R package library.
+From a fork, users can:
 
-Choose an application folder with write access so that reports, tables, figures and settings can be saved.
+- Deploy on **Posit Connect Cloud (paid tiers)** with higher memory, CPU, and uptime.
+- Deploy on a **self-hosted Posit Connect server** or institutional Shiny Server.
+- Adapt `LabRI_script_connect.Rmd` and `app.R` for **shinyapps.io**, **AWS**, **Azure**, **Google Cloud Run**, **Hugging Face Spaces**, or **Docker-based** environments.
+- Customize the application for internal authentication, branding, or laboratory-specific workflows under the terms of the GPL-3.0 license.
 
-## 3. Run the application
+---
 
-Place `app.R` in the application folder. Open it in RStudio and select **Run App**, or run the following command from that folder.
+## 🌐 𝗟𝗼𝗰𝗮𝗹 𝗲𝘅𝗲𝗰𝘂𝘁𝗶𝗼𝗻 𝘃𝘀. 𝗰𝗹𝗼𝘂𝗱-𝗿𝗲𝗮𝗱𝘆 𝘃𝗲𝗿𝘀𝗶𝗼𝗻
 
-```r
-shiny::runApp()
-```
+The LabRI Shiny tool is distributed in **two complementary implementations** that share the same analytical method but differ in their output-management strategy:
 
-An explicit application folder can also be supplied.
+- **[LabRI Shiny Application](https://github.com/labrgrupo/LabRI_shiny)** — local implementation — runs locally after R and RStudio are installed. Automatically creates `3_Outputs/Figures/`, `3_Outputs/Spreadsheets/`, and `4_Report_HTML/` and writes figures, spreadsheets, intermediate files, and HTML reports to disk. Appropriate for **single-user desktop workflows**.
+- **LabRI_shiny_connect** — cloud-ready implementation for **Posit Connect**, **Posit Cloud**, or institutional Shiny servers. Operates in **session-based mode**, with no persistent files written to the server directory. Outputs are rendered inside the Shiny interface or in temporary session files, and the HTML report can be downloaded manually by the user.
 
-```r
-shiny::runApp("path/to/RIpart")
-```
+A public demonstration of the cloud-ready version is available at **[labrgroup-labri.share.connect.posit.cloud](https://labrgroup-labri.share.connect.posit.cloud/)** (Posit Connect Cloud Free plan — intended as a showcase only, not for production use).
 
-Use the links in the header to select **English** or **Português**. The URL query parameters `?lang=en` and `?lang=pt` also select the interface language.
+| Feature | LabRI Shiny Application (local execution) | LabRI_shiny_connect |
+|---|---:|---:|
+| Runs on the user's computer | Yes | Optional |
+| Requires prior installation of R and RStudio | Yes | No (for end users in a deployed cloud environment) |
+| Designed for Posit Connect / Posit Cloud | No | Yes |
+| Automatically creates output folders | Yes | No |
+| Automatically saves figures | Yes | No |
+| Automatically saves spreadsheets | Yes | No |
+| Automatically saves HTML reports to fixed folders | Yes | No |
+| Saves `.RData` / `.Rhistory` | Possible | No |
+| Uses temporary files only for session rendering | No | Yes |
+| Displays report in the Shiny interface | Yes | Yes |
+| Browser-based use without local execution | No | Yes |
 
-The application logo and demonstration datasets are embedded in `app.R`. The repository image `RIpart_logo.png` is used to display the logo in this README.
+The **analytical method is identical** in both implementations; only the output architecture differs. The local version is preferred for individual analytical work and for processing larger datasets without cloud memory constraints, while the cloud-ready version is preferred for institutional deployment, demonstrations, training environments, and multi-user access.
 
-## 4. Input data
+---
 
-Import a `.csv`, `.txt`, `.xls` or `.xlsx` file with a header row and one laboratory result per row. Map the columns in the **Configuration** tab.
+## 𝗨𝘀𝗲𝗿 𝗶𝗻𝘁𝗲𝗿𝗳𝗮𝗰𝗲
 
-| Column | Requirement | Meaning |
-| --- | --- | --- |
-| Age | Required | Numerical age in the selected unit |
-| Result | Required | Numerical result for the analyte being evaluated |
-| Sex or group | Optional | Two levels for the group comparison |
+The initial interface captures the analyst's name in the **Name of the Responsible Specialist** section and accepts `.csv`, `.xls`, or `.xlsx` uploads in the **Define the Dataset** section, where the relevant data column is selected. A status bar tracks processing progress.
 
-### 4.1. Example file structure
+<img src="www/Interface_Shiny.png" width="800px" height="400px"/>
 
-```csv
-Age,Sex,Result
-24,F,4.65
-31,M,5.12
-46,F,4.48
-58,M,4.91
-```
+---
 
-These rows illustrate the file structure. An analysis requires at least three times the configured minimum group size in valid records before optional outlier removal. With the default minimum of 120, the initial requirement is 360 valid records.
+## 𝗧𝗵𝗲 𝗟𝗮𝗯𝗥𝗜 𝗠𝗲𝘁𝗵𝗼𝗱
 
-### 4.2. Age units
+The **LabRI Method** is the analytical core of the **LabRI System**, implemented primarily in `LabRI_script_connect.Rmd`. It is organized in two modules:
 
-Select **years**, **months** or **days** according to the values supplied in the age column. The unit selection labels and interprets those values.
+- **Estimation Module** — adaptive, multi-criteria estimation of reference intervals via data cleaning, transformation, and clustering, using `refineR`, `reflimR`, and the Expectation–Maximization (EM) algorithm (`mclust`, `mixR`).
+- **Verification Module** — three-level analysis assessing statistical uncertainty, equivalence, and concordance, ensuring the estimated intervals are reliable for clinical application.
 
-Proposed cut points fall on the integer age grid used by the analysis. When the age range is large, the script combines consecutive integer ages into wider bins.
+---
 
-### 4.3. Sex or another binary group
+## [𝗔. 𝗘𝘀𝘁𝗶𝗺𝗮𝘁𝗶𝗼𝗻 𝗠𝗼𝗱𝘂𝗹𝗲](https://img.shields.io/badge/LabRI%20Shiny%20Connect-%230070C0?style=for-the-badge&logoColor=white)
 
-For sex analysis, map the female and male codes in the configuration.
+This module provides an **adaptive, multi-criteria approach for the indirect estimation** of reference intervals, combining parametric and non-parametric percentile approaches according to the number of clusters in the truncated distribution.
 
-For another binary grouping variable, use its two levels. Select all levels to evaluate their separation. Selecting a single level restricts the age analysis to that level.
+### Adaptive behavior
 
-### 4.4. Data preparation
+- **Multi-cluster distributions** — The reference limits estimated by `refineR` and `reflimR` are combined through the **Centroid of Winsorized Reference Limits**: the *Two-stage Winsorization* sub-algorithm first estimates robust winsorized limits, then the *Hartigan–Wong Centroid Reference Limits* sub-algorithm computes the centroid (x = lower limit, y = upper limit) for a centralized, stable estimate. When clusters are sufficiently separated, the EM algorithm further refines the result.
+- **Single-cluster distributions** — The EM algorithm applies parametric and non-parametric methods to derive the best reference interval estimate.
 
-Use a dataset prepared for the intended reference population.
+### Multi-criteria design
 
-Rows with missing required values or unparseable numerical values are excluded. Censored strings such as `<5` are treated as missing numerical results.
+Multiple criteria and methods are combined to ensure robust and comprehensive estimation and verification.
 
-The selected transformation and outlier settings are applied before the partitioning analyses. Review the retained sample size after these steps.
+---
 
-## 5. Configure and run an analysis
+## [𝗕. 𝗩𝗲𝗿𝗶𝗳𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝗠𝗼𝗱𝘂𝗹𝗲](https://img.shields.io/badge/LabRI%20Shiny%20Connect-%230070C0?style=for-the-badge&logoColor=white)
 
-1. Upload a file or load an embedded demonstration dataset.
-2. Select the result, age and optional sex or group columns.
-3. Confirm the age unit and the levels to include.
-4. Select the detection methods.
-5. Review the minimum group size, tolerance, transformation, outlier removal and number of subsamples.
-6. Select **Run analysis**.
-7. Review Table 1, the final partition and the detailed evidence in the age and group tabs.
+Before routine clinical application — and especially when reference intervals are derived from indirect methods — laboratories must verify their reference intervals. The Verification Module performs a **three-level analysis** to assess whether compared reference limits are equivalent:
 
-### 5.1. Demonstration datasets
+1. **First Level — Statistical Uncertainty.** Evaluates the magnitude of statistical uncertainty associated with the reference limits. If uncertainty is within acceptable bounds, the analysis proceeds to the second level.
+2. **Second Level — Distance Criterion Based on Equivalence Testing.** Compares the LabRI-estimated reference limit with a comparative limit using equivalence testing to assess whether differences are large enough to be considered relevant from a practical or clinical standpoint.
+3. **Third Level — Concordance Evaluation.** Triggered when the second level suggests *Possible Equivalence* or *Probable Equivalence*. Incorporates confidence intervals and applies Fleiss' Kappa, Lin's Concordance Correlation Coefficient, and Flagging Rates to support robust verification.
 
-The application includes two demonstration options.
+---
 
-| Dataset | Contents |
-| --- | --- |
-| Simulated data | 8,000 results with age-dependent changes and a group effect in selected ages |
-| `livertests` | 612 records with age, sex and eight liver analytes, embedded from the reflimR/VeRIf example dataset |
+## Development history
 
-### 5.2. Application tabs
 
-| Tab | Purpose |
-| --- | --- |
-| Configuration | Import data, map columns and select analysis parameters |
-| Proposed partition | Review the summary, final groups, decision tree, scatterplots and calculation record |
-| Age consensus | Examine pooled and group-specific age-cut evidence |
-| Sex consensus | Examine support for separation between the two group levels |
-| About | Read the methodological description and references |
+LabRI originated as a standalone R Markdown implementation documented in a 2022 MBA in Data Science & Analytics final project at USP/ESALQ. Its early implementations combined statistical procedures in an adaptive EM-based pipeline. The later multi-method consensus framework is shared by the local and Connect implementations. The 2022 and 2023 milestones below describe standalone R Markdown implementations, not cloud releases.
 
-## 6. Default parameters
+| Milestone | Implementation and documented evolution |
+| :--- | :--- |
+| **2022 · Original implementation** | R Markdown with HTML reporting; Tukey filtering, adaptive Box–Cox transformation, Gaussian mixture modeling with EM, multicriteria component selection, truncation, and parametric/empirical or nonparametric estimation. The original study compared LabRI with `kosmic` and `refineR` using reference-limit deviations and classification metrics, including Cohen's kappa. These were external comparisons, not a consensus among the three methods. |
+| **2023 · R Markdown revision** | Retained the original analytical structure and added exclusion of mixture components with weights at or below 10%, configurable subsampling, explicit random seeds, a corrected skewness alert, and English-language reporting. Both the 2022 and 2023 implementations operated without Shiny. |
+| **v5.5.3 · Shared analytical framework and Connect implementation** | Shared adaptive estimation, multi-method consensus, and three-level verification, exposed through the Connect Shiny interface with session-specific temporary outputs. The release-specific bug fix corrects degenerate cumulative BIC-gain profiles in the equal-variance (E) and variable-variance (V) models and adds finite-value filtering and fallback handling for the BIC-plateau mode estimators. The overall multicriteria cluster-selection cascade remains unchanged. |
 
-| Setting | Default | Effect |
-| --- | --- | --- |
-| Active methods | All four | Methods contributing to the consensus |
-| Minimum results per proposed group | 120 | Sample size criterion for retaining a division |
-| Standardized difference tolerance | 0.375 | Minimum difference required by the relevance filter |
-| Subsampling repetitions | 100 | Repetitions used to measure support |
-| Result transformation | Automatic | Uses natural logarithms for positive data when absolute Bowley skewness decreases by at least 0.05 |
-| Outlier removal | Tukey 3 × IQR | Excludes values outside the pooled fences on the analysis scale |
-| Method support threshold | 60% | Required subsampling frequency for a method to support a candidate |
-| Final group cap | 30 | Configured upper limit for the combined age-by-group proposal |
+**Fix in v5.5.3:** when the total positive BIC gain is zero or non-finite, the Pareto and plateau criteria now return one cluster instead of an artificial two-cluster result caused by an undefined `0/0` calculation. This is a correction within those criteria; the complete multicriteria selection cascade still determines the final number of components. See [CHANGELOG.md](CHANGELOG.md#fixed-in-v553) for details.
 
-### 6.1. Transformation
+The Connect implementation executes the analytical workflow through `LabRI_script_connect.Rmd`. Reports are displayed in the Shiny interface and can be downloaded by the user; analytical outputs are not automatically saved to persistent server folders.
 
-The interface offers automatic transformation, forced natural logarithms and the original scale.
+This is a summary of documented milestones, rather than a complete list of intermediate revisions. The preserved 2022 and 2023 scripts do not contain explicit application version numbers. Features listed for the current application are not all claimed to have originated in v5.5.3.
 
-Automatic transformation uses natural logarithms when all included results are positive and the absolute Bowley skewness decreases by at least 0.05.
+See [CHANGELOG.md](CHANGELOG.md) for the documented changes and historical study context. When reproducing published results, use the archived code and settings associated with the publication and record the exact software version used.
 
-Forced logarithmic transformation requires positive results.
+---
 
-### 6.2. Outlier removal
+## 𝗠𝗲𝗺𝗼𝗿𝘆 𝗮𝗻𝗱 𝗰𝗹𝗼𝘂𝗱 𝗹𝗶𝗺𝗶𝘁𝗮𝘁𝗶𝗼𝗻𝘀
 
-The available options are Tukey 3 × IQR, Tukey 6 × IQR and retention of all results.
+The LabRI workflow is computationally demanding (reference interval estimation, mixture modeling, confidence intervals, plotting, and HTML rendering). In low-memory cloud environments — particularly free-tier services such as the public demo — the **final HTML conversion step** often requires more memory than the statistical calculations themselves. Large datasets or reports with many figures, interactive plots, or large HTML tables may therefore exceed the available memory.
 
-The selected fences are applied on the analysis scale.
+If a memory failure occurs during report generation, options include:
 
-```text
-Lower fence = Q1 − k × IQR
-Upper fence = Q3 + k × IQR
-IQR = Q3 − Q1
-```
+- reducing the maximum subsample size;
+- using a smaller dataset for demonstration purposes;
+- running the **Shiny application for local execution** for larger analyses;
+- forking the repository and redeploying on a Posit Connect environment with more RAM or on another cloud platform.
 
-### 6.3. Tolerance
+This typically reflects the memory ceiling of the hosting environment, not a defect in the dataset or in the LabRI method.
 
-The default tolerance of 0.375 is an exploratory setting.
+---
 
-Evaluate the practical and clinical effect of the proposed partitions on the resulting reference limits.
+## 𝗧𝘂𝘁𝗼𝗿𝗶𝗮𝗹
 
-## 7. Statistical methods
+A usage tutorial covering the installation of R and RStudio and the operation of the Shiny tool is available on the **Grupo Lab R website**, which centralizes the documentation and supporting materials for the LabRI System and other tools developed by the group.
 
-| Method | Implementation | Distributional feature |
-| --- | --- | --- |
-| Regression tree | `rpart`, with `cp = 0.01` | Changes in the mean |
-| Robust profile segmentation | Dynamic programming implemented in `app.R` | Changes in the age profiles of P50, P10 and P90 |
-| Change in mean and variance | Binary segmentation with Gaussian likelihood and a BIC-type penalty | Changes in location and dispersion |
-| Change in the tails | Binary segmentation of tail-category counts with a BIC-type penalty | Changes in proportions below pooled P10 and above pooled P90 |
+<div align="center">
 
-### 7.1. Regression tree
+### 👇 **Click here to visit the Grupo Lab R website** 👇
 
-The regression tree evaluates splits that reduce variation in the result variable.
+<a href="https://grupolabr.com/" target="_blank">
+  <img src="https://img.shields.io/badge/Visit%20Grupo%20Lab%20R%20Website-%23009C3B?style=for-the-badge&logo=google-chrome&logoColor=%23009C3B&labelColor=%23FFDF00" alt="Grupo Lab R Website" style="height: 50px;">
+</a>
 
-The minimum group size constrains the candidate divisions. The script uses `rpart` for this method.
+</div>
 
-### 7.2. Robust profile segmentation
+---
 
-Dynamic programming finds a best-fitting segmentation of the robust age profiles for each evaluated number of cuts.
+## [𝗖𝗼𝗻𝘁𝗮𝗰𝘁](https://img.shields.io/badge/LabRI%20Shiny%20Connect-%230070C0?style=for-the-badge&logoColor=white)
 
-Among the evaluated solutions, RIpart selects the solution with the largest number of cuts whose adjacent groups meet the tolerance criterion.
+**Submit suggestions and bugs at:**  
+https://github.com/labrgrupo/LabRI_shiny_connect/issues
 
-### 7.3. Change in mean and variance
+**Email:**  
+alancdias@hotmail.com · labrgrupo@gmail.com
 
-Binary segmentation evaluates changes in location and dispersion using Gaussian likelihood and a BIC-type penalty.
+**Link to the publication:**  
 
-The implementation uses clipped standardized values in its likelihood calculations.
+---
 
-### 7.4. Change in the tails
+## 𝗟𝗶𝗰𝗲𝗻𝘀𝗲
 
-The tail method evaluates changes in the proportions of results below the pooled P10 and above the pooled P90.
+Distributed under the **GPL-3.0** license.
 
-Values equal to these thresholds remain in the central category.
-
-## 8. Consensus and final partition
-
-### 8.1. Repeated subsampling
-
-The pooled age analysis proposes candidate cut points.
-
-Each active method is rerun on random subsamples drawn without replacement. Each subsample contains up to half the results, capped at 50,000 records.
-
-For age candidates, support is evaluated within a window around the proposed position. The window is approximately 3% of the age-grid length, with a minimum of one bin.
-
-### 8.2. Agreement between methods
-
-A method supports a candidate when its selection frequency reaches 60%.
-
-| Active methods | Required supporting methods |
-| --- | --- |
-| Four | At least two |
-| Three | At least two |
-| Two | Both |
-| One | The active method |
-
-A retained division must also meet the minimum sample size and standardized difference criteria.
-
-Adjacent age bands are merged when these conditions fail.
-
-### 8.3. Separation by sex or group
-
-Within each pooled age band, the group analysis evaluates whether the two levels should be separated.
-
-Consecutive age bands with retained group separation form regions in which age is reassessed within each group. This allows the final proposal to include group-specific age boundaries.
-
-### 8.4. Final groups
-
-The final table combines shared and group-specific boundaries.
-
-The configured upper limit is 30 final groups. When this limit is exceeded, group-specific cuts with the smallest effects are removed first.
-
-## 9. Standardized difference
-
-RIpart uses the largest absolute difference among P50, P10 and P90, divided by a pooled robust standard deviation.
-
-```text
-s_pool = sqrt(
-  (n_A × s_A² + n_B × s_B²) / (n_A + n_B)
-)
-
-D = max(
-  |P50_A − P50_B|,
-  |P10_A − P10_B|,
-  |P90_A − P90_B|
-) / s_pool
-```
-
-Here, `s_A` and `s_B` are the group MAD values on the standard deviation scale.
-
-Computation follows the selected analysis scale, including natural logarithms when applied. The relevance filter compares `D` with the configured tolerance.
-
-When the pooled dispersion is zero or undefined, the standardized difference is reported as non-estimable.
-
-## 10. Interpret the results
-
-| Classification | Meaning |
-| --- | --- |
-| Confirmed and relevant | Sufficient method support, adequate group sizes and a difference meeting the tolerance |
-| Confirmed, not relevant | Sufficient support with a difference below the tolerance |
-| Indicative | Some method support, below the required consensus |
-| Weak signal | At least two methods reach 30% to below 60% support, outside windows represented by stronger candidates |
-| Insufficient n | At least one group fails the minimum size criterion |
-| Non-estimable difference | The dispersion needed to standardize the comparison is zero or undefined |
-
-### 10.1. Analysis summary
-
-**Table 1** combines the analyte, retained sample size, analysis scale, execution time and overall partition outcome.
-
-The outcome text describes the retained shared age cuts, group separation and group-specific age cuts. Gradual-trend messages are included when the corresponding conditions are met.
-
-### 10.2. Final partition
-
-**Table 2** gives the final proposed age-by-group cells.
-
-Subsequent tables explain candidate cuts, group comparisons, method support, calculation details and settings. Numbering follows the outputs available in the current run.
-
-### 10.3. Gradual trends
-
-Gradual-trend messages identify patterns for which continuous age-specific reference limits may deserve evaluation.
-
-Review these messages together with the empirical profiles, the retained boundaries and their effect on the intended reference limits.
-
-## 11. Tables and figures
-
-### 11.1. Final partition table
-
-Each final group includes its age range, group label, sample size, median, P10, P90 and robust dispersion.
-
-These percentiles describe the results within each proposed cell. Estimate and validate the intended reference interval separately for each retained cell.
-
-### 11.2. Decision tree
-
-The decision tree is rendered with `rpart.plot` from the final retained partition.
-
-Its nodes display means, counts and percentages. The tree represents the same rules used by the final partition table.
-
-### 11.3. Scatterplots and percentile profiles
-
-Scatterplots show a sample of the observations and empirical percentile profiles computed in consecutive age blocks.
-
-- **P50** uses a solid line.
-- **P10 and P90** use dashed lines.
-- Retained boundaries and shaded regions indicate the corresponding age and group decisions.
-
-The profiles use empirical percentiles calculated from the data.
-
-### 11.4. Stability plots
-
-Age stability plots show how frequently each method supports a cut near each age.
-
-Group support plots show how frequently each method supports separation between the two levels within each age band.
-
-The dashed threshold line indicates the required support frequency.
-
-### 11.5. Group differences and uncertainty
-
-Group-effect plots compare standardized differences across age bands. They appear when at least two age bands have estimable differences.
-
-The group-effect table and plot use descriptive 90% bootstrap intervals based on 200 within-group resamples, preserving the observed group sizes.
-
-Candidate-cut position percentiles summarize the distribution of detected cut locations across subsamples.
-
-### 11.6. Language and formatting
-
-All HTML tables use `kableExtra::kbl()`.
-
-Interface text, table labels, figure captions and report explanations follow the selected language. Text inside figures remains in English.
-
-## 12. Saved outputs
-
-After each successful analysis, RIpart writes the settings, report, tables, data used and figures under the application working directory.
-
-| Location | Contents |
-| --- | --- |
-| `Outputs/saved_params.Rds` | Saved input selections and analysis settings |
-| `Outputs/Report_HTML/` | Standalone HTML report with embedded figures and logo |
-| `Outputs/Spreadsheets/` | Numbered CSV tables and the records used in the analysis |
-| `Outputs/Figures/` | Numbered PNG figures at 600 DPI |
-
-### 12.1. Save everything
-
-Select **Save everything** to export the current analysis again.
-
-Before an analysis, this command saves the settings.
-
-Figures are exported automatically to `Outputs/Figures`.
-
-### 12.2. CSV formatting
-
-CSV formatting follows the interface language.
-
-| Language | Column separator | Decimal separator |
-| --- | --- | --- |
-| English | Comma | Point |
-| Portuguese | Semicolon | Comma |
-
-### 12.3. Preserve analysis runs
-
-Preserve a copy of the output folder for each run that needs to be retained.
-
-Repeating an analysis with the same analyte name and output numbering can overwrite matching files.
-
-For reproducibility, retain the input dataset, `app.R` version, saved settings and exported results.
-
-## 13. Troubleshooting
-
-| Problem | Action |
-| --- | --- |
-| A required package cannot be loaded | Install the listed packages and check access to the R package library |
-| Too few valid records | Check missing values, column mapping, group restrictions and the minimum group size |
-| Logarithmic transformation fails | Check for zero or negative results and choose a compatible analysis scale |
-| Sex comparison is unavailable | Confirm that the included group variable has exactly two levels and that all levels are selected |
-| Output saving fails | Run the app from a folder with write permission and check available disk space |
-| An expected partition is absent | Review method support, minimum sample sizes, standardized differences and the group-cap removal column |
-| Runtime is long | Review dataset size, active methods and the number of subsampling repetitions |
-
-## 14. Authorship and license
-
-**Developed by Alan Carvalho Dias**
-
-**Powered by LabR Group**
-
-RIpart declares the **GNU General Public License v3.0 — GPL-3.0** in its application footer.
+---
